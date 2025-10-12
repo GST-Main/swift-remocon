@@ -10,6 +10,11 @@ public struct RemoconSignal {
         self.content = content
     }
     
+    nonisolated public init(name: String, content: String? = nil) {
+        self.name = Name(rawValue: name)
+        self.content = content
+    }
+    
     nonisolated internal init?(rawData: Data) {
         guard rawData.count > 6 else { return nil }
         guard rawData.starts(with: REMOCON_SIGNATURE)

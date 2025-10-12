@@ -1,6 +1,6 @@
 import Foundation
 @preconcurrency import Combine
-import Network
+@_exported import Network
 import os
 
 nonisolated

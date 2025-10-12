@@ -79,9 +79,9 @@ nonisolated internal let REMOCON_HERE: [UInt8] = [0x1B, 0x21, 0x21]
 
 // MARK: - Protocol Conformances
 
-extension RemoconSignal: Sendable, Hashable {}
+extension RemoconSignal: Sendable, Hashable, Codable {}
 
-extension RemoconSignal.Name: Sendable, Hashable {}
+extension RemoconSignal.Name: Sendable, Hashable, Codable {}
 
 extension RemoconSignal.Name: CustomStringConvertible {
     public var description: String {

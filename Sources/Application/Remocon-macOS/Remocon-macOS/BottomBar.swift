@@ -4,6 +4,7 @@ struct BottomBar: View {
     @Environment(RemoconManager.self) var manager
     @State var tab: Tab = .signal
     @State var showWarning = false
+    @State var addressField: String = ""
     
     var body: some View {
         @Bindable var manager = manager
@@ -91,7 +92,10 @@ struct BottomBar: View {
                 Text("Broadcast")
                     .tag(nil as String?)
                 
-                ForEach(manager.detectedReceivers.sorted(), id: \.self) { receiver in
+                Text("localhost")
+                    .tag("localhost")
+                
+                ForEach(manager.receivers.sorted(), id: \.self) { receiver in
                     Text(receiver)
                         .tag(receiver)
                 }
@@ -107,6 +111,23 @@ struct BottomBar: View {
                     }
                 }
                 .frame(width: 18)
+            }
+        }
+        .padding(.bottom, 8)
+        
+        HStack {
+            Text("Address")
+            
+            TextField("Address", text: $addressField, prompt: Text("192.168.0.0"))
+                .labelsVisibility(.visible)
+            
+            Button {
+                guard !addressField.isEmpty else { return }
+                manager.userAddedReceivers.insert(addressField)
+                addressField = ""
+            } label: {
+                Image(systemName: "plus")
+                    .frame(width: 18)
             }
         }
     }

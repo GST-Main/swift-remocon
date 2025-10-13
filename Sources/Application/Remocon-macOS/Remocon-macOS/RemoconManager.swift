@@ -10,6 +10,8 @@ final class RemoconManager {
     var isScanning = false
     var signals: [SignalContainer]
     private(set) var detectedReceivers: Set<String> = []
+    var userAddedReceivers: Set<String> = []
+    var receivers: Set<String> { detectedReceivers.union(userAddedReceivers) }
     var selectedReceiver: String?
     
     @ObservationIgnored

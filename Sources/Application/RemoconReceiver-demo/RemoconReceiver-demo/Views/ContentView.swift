@@ -6,13 +6,15 @@ struct ContentView: View {
     
     var body: some View {
         TabView {
-            Tab("Signals", systemImage: "doc.plaintext") {
-                SignalList(model.signals)
-            }
+            SignalList(model.signals)
+                .tabItem {
+                    Label("Signals", systemImage: "doc.plaintext")
+                }
             
-            Tab("Form", systemImage: "fish.fill") {
-                MyForm()
-            }
+            MyForm()
+                .tabItem {
+                    Label("Form", systemImage: "fish.fill")
+                }
         }
     }
 }

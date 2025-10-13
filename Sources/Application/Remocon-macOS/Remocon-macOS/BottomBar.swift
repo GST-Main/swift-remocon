@@ -59,7 +59,9 @@ struct BottomBar: View {
     var tabBar: some View {
         HStack(spacing: 10) {
             tabButton(.signal)
+                .help("Emit signals")
             tabButton(.edit)
+                .help("Edit signals")
             
             Spacer()
             
@@ -70,6 +72,7 @@ struct BottomBar: View {
                 Image(systemName: "pin.fill")
                     .foregroundStyle(manager.pinWindow ? Color.accentColor : .secondary)
             }
+            .help("Pin window")
             
             // Reset Button
             Button {
@@ -84,11 +87,13 @@ struct BottomBar: View {
                     showWarning = false
                 }
             }
+            .help("Reset")
             
             // Add Button
             Button(action: addSignal) {
                 Image(systemName: "plus")
             }
+            .help("Add signal")
         }
         .buttonStyle(.plain)
     }

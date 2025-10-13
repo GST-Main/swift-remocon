@@ -33,6 +33,7 @@ struct RemoconButton: View {
         .if(selected.wrappedValue) {
             $0.shadow(color: .accentColor, radius: 3)
         }
+        .help(signal.name)
     }
     
     @ViewBuilder

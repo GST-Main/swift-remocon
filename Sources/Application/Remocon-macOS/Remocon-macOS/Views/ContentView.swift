@@ -41,7 +41,7 @@ struct ContentView: View {
     var buttonGrid: some View {
         LazyVGrid(columns: columns, alignment: .leading) {
             ForEach(manager.signals) { signal in
-                RemoconButton(signal)
+                SignalButton(signal)
                     .contextMenu {
                         Button("Remove", role: .destructive) {
                             remove(signal)

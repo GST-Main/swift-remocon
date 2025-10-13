@@ -1,16 +1,9 @@
 import SwiftUI
 
 fileprivate let colors: [Color] = [
-    .accentColor,
-    .red,
-    .orange,
-    .brown,
-    .yellow,
-    .cyan,
-    .teal,
-    .green,
-    .blue,
-    .purple,
+    .accentColor, .red, .orange,
+    .brown, .yellow, .cyan,
+    .teal, .green, .blue, .purple,
 ]
 
 struct EditView: View {

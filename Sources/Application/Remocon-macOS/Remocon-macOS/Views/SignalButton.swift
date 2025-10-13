@@ -1,10 +1,11 @@
 import SwiftUI
 import Remocon
 
-struct RemoconButton: View {
+struct SignalButton: View {
     @Environment(RemoconManager.self) var manager
     
-    var selected: Binding<Bool> {
+    let signal: SignalContainer
+    var isSelected: Binding<Bool> {
         Binding {
             manager.selectedSignal === signal
         } set: {
@@ -15,8 +16,6 @@ struct RemoconButton: View {
             }
         }
     }
-    
-    let signal: SignalContainer
     
     init(_ signal: SignalContainer) {
         self.signal = signal
@@ -30,7 +29,7 @@ struct RemoconButton: View {
             $0.buttonStyle(.borderedProminent)
                 .tint(signal.color!)
         }
-        .if(selected.wrappedValue) {
+        .if(isSelected.wrappedValue) {
             $0.shadow(color: .accentColor, radius: 3)
         }
         .help(signal.name)
@@ -51,7 +50,7 @@ struct RemoconButton: View {
         if !manager.inEditMode {
             manager.emitSignal(signal.signal)
         } else {
-            selected.wrappedValue.toggle()
+            isSelected.wrappedValue.toggle()
         }
     }
 }

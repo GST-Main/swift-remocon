@@ -136,7 +136,7 @@ final class RemoconManager {
     }
 }
 
-extension [SignalContainer] {
+fileprivate extension [SignalContainer] {
     static var initial: Self {
         (0..<25).map { _ in SignalContainer() }
         + [
@@ -162,10 +162,8 @@ extension [SignalContainer] {
     }
 }
 
-extension URL {
+fileprivate extension URL {
     static let stateFile: URL = {
         applicationSupportDirectory / "savedState" / "signals.json"
     }()
 }
-
-//_ = (0..<30).map { _ in SignalContainer() }

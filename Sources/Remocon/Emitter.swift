@@ -6,7 +6,7 @@ import Foundation
 ///
 /// Use this object to emit signals.
 ///
-/// - To transmit signals to devices on the local network, use ther private IP addresses.
+/// - To transmit signals to devices on the local network, use their private IP addresses.
 /// - To broadcast signals to all devices on the local network, use the broadcast address `255.255.255.255`.
 /// - To transmit signals to simulators or applications running on the same device, use `localhost` (`127.0.0.1`).
 ///

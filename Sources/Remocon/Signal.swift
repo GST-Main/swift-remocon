@@ -1,8 +1,20 @@
 import Foundation
 import os
 
+/// An object transmitted from an emitter to a receiver.
+///
+/// This type is conceptually similar to `Notification` in Foundation.
+///
+/// A ``RemoconEmitter`` sends this object as a UDP packet.
+///
+/// A ``RemoconReceiver`` receives these signals.
+/// You can retrieve values using the ``RemoconReceiver/publisher``.
 public struct RemoconSignal {
+    /// The name of a ``RemoconSignal`` object.
+    ///
+    /// Use this property to identify this signal.
     public let name: Name
+    /// Extra data in this signal.
     public let content: String?
         
     nonisolated public init(name: Name, content: String? = nil) {
@@ -45,6 +57,10 @@ public struct RemoconSignal {
         }
     }
     
+    /// Represents the name of a ``RemoconSignal``.
+    ///
+    /// This type is conceptually similar to `Notification.Name` in Foundation,
+    /// providing a strongly-typed identifier for signals.
     public struct Name: RawRepresentable {
         public let rawValue: String
         
@@ -59,8 +75,7 @@ public struct RemoconSignal {
     }
 }
 
-nonisolated public extension RemoconSignal {
-    /// object is content (String?)
+nonisolated internal extension RemoconSignal {
     var notification: Notification {
         Notification(name: .init(name.rawValue), object: content)
     }

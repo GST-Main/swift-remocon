@@ -2,6 +2,15 @@ import Foundation
 @_exported import Network
 @preconcurrency import Combine
 
+/// A Remocon-signal emitter.
+///
+/// Use this object to emit signals.
+///
+/// - To transmit signals to devices on the local network, use ther private IP addresses.
+/// - To broadcast signals to all devices on the local network, use the broadcast address `255.255.255.255`.
+/// - To transmit signals to simulators or applications running on the same device, use `localhost` (`127.0.0.1`).
+///
+/// - Note: Transmitting signals over a public network should work, but this has not been tested.
 @_spi(emitter) nonisolated public
 final class RemoconEmitter: Sendable {
     public let port: UInt16
@@ -27,10 +36,27 @@ final class RemoconEmitter: Sendable {
     }
 }
 
+/// A scanner that discovers endpoints capable of receiving Remocon-signals on the local network.
+///
+/// Use this object to find Remocon-signal receivers on the local network.
+/// This scanner broadcasts a 'hello' packets over the local network,
+/// and any running instance of ``RemoconReceiver`` will automatically respond to these packets.
+///
+/// To begin scanning, use the ``scan(for:)`` or ``scan(until:)`` methods.
+/// Discovered receivers are added to the ``foundReceivers`` property.
+///
+/// Applications using this scanner need permission to acess the local network.
+/// Similarly, receivers also require permission to respond to the packets.
+///
+/// - Note: You don't need to know the receiver's IP address to transmit signals.
+/// Instead, you can broadcast signals to the entire local network (255.255.255.255) if you don't mind.
 @MainActor
 public final class ReceiverScanner: Sendable {
     @Published public private(set) var foundReceivers: Set<NWEndpoint> = []
     @Published public private(set) var isScanning = false
+    /// The polling rate of the scanner.
+    ///
+    /// Changes to this value are applied to the ongoing scan.
     public var scanningRate: TimeInterval = 0.5 {
         didSet {
             if isScanning {
@@ -52,7 +78,9 @@ public final class ReceiverScanner: Sendable {
     
     /// Start scanning
     ///
-    /// If scanning is already started, the due time will be updated.
+    /// If scanning is already in progress, this method updates the due time.
+    ///
+    /// If `dueTime` is nil, scanning will continue until it is cancelled.
     public func scan(until dueTime: ContinuousClock.Instant) throws {
         if isScanning {
             self.dueTime = dueTime
@@ -94,7 +122,7 @@ public final class ReceiverScanner: Sendable {
     
     /// Start scanning
     ///
-    /// If scanning is already started, the due time will be updated.
+    /// If scanning is already in progress, this method updates the due time.
     public func scan(for duration: Duration) throws {
         try scan(until: .now + duration)
     }

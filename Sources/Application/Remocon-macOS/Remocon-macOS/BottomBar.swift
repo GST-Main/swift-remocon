@@ -63,6 +63,15 @@ struct BottomBar: View {
             
             Spacer()
             
+            // Pin Button
+            Button {
+                manager.pinWindow.toggle()
+            } label: {
+                Image(systemName: "pin.fill")
+                    .foregroundStyle(manager.pinWindow ? Color.accentColor : .secondary)
+            }
+            
+            // Reset Button
             Button {
                 showWarning = true
             } label: {
@@ -76,6 +85,7 @@ struct BottomBar: View {
                 }
             }
             
+            // Add Button
             Button(action: addSignal) {
                 Image(systemName: "plus")
             }

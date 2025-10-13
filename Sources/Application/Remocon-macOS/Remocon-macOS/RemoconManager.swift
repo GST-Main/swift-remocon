@@ -115,12 +115,23 @@ final class RemoconManager {
     }
     
     // MARK: - View things
+    var pinWindow = true {
+        didSet { updateWindowLevel() }
+    }
     var selectedSignal: SignalContainer? = nil
     var inEditMode: Bool = false {
         didSet {
             if !inEditMode {
                 selectedSignal = nil
             }
+        }
+    }
+    
+    private func updateWindowLevel() {
+        if let window = NSApp.mainWindow {
+            window.level = pinWindow ? .floating : .normal
+        } else {
+            print("Failed to find main window")
         }
     }
 }

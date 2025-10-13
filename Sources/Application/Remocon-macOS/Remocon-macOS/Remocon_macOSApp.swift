@@ -13,7 +13,7 @@ struct Remocon_macOSApp: App {
                     NSApp.mainWindow?.standardWindowButton(.miniaturizeButton)?.isHidden = true
                 })
         }
-        .windowLevel(.floating)
+        .windowLevel(RemoconManager.shared.pinWindow ? .floating : .normal) // This only sets the initial state
         .windowToolbarLabelStyle(fixed: .iconOnly)
         .windowToolbarStyle(.unifiedCompact)
         .windowIdealSize(.fitToContent)

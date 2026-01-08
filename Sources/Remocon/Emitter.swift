@@ -1,7 +1,16 @@
 import Foundation
-import Network
+@_exported import Network
 @preconcurrency import Combine
 
+/// A Remocon-signal emitter.
+///
+/// Use this object to emit signals.
+///
+/// - To transmit signals to devices on the local network, use their private IP addresses.
+/// - To broadcast signals to all devices on the local network, use the broadcast address `255.255.255.255`.
+/// - To transmit signals to simulators or applications running on the same device, use `localhost` (`127.0.0.1`).
+///
+/// - Note: Transmitting signals over a public network should work, but this has not been tested.
 @_spi(emitter) nonisolated public
 final class RemoconEmitter: Sendable {
     public let port: UInt16
@@ -13,50 +22,21 @@ final class RemoconEmitter: Sendable {
         self.port = port
     }
     
-    private func send(to receiver: NWEndpoint.Host, data: Data) {
+    public static let `default` = RemoconEmitter()
+    
+    internal func emit(_ data: Data, to receiver: NWEndpoint.Host) {
         // TODO-LATER: Handle error
         let connection = NWConnection(host: receiver, port: _port, using: .udp)
         connection.start(queue: .global())
         connection.send(content: data, completion: .contentProcessed({ _ in }))
     }
     
-    public func send(to receiver: NWEndpoint.Host, signal: RemoconSignal) {
-        send(to: receiver, data: signal.data)
-    }
-    
-    // TODO-LATER: Separate this code to other class + implement cancel
-    public func searchReceivers(for duration: Duration? = .seconds(10)) throws -> AnyPublisher<NWEndpoint, Never> {
-        let subject = PassthroughSubject<NWEndpoint, Never>()
-        let listener = try NWListener(using: .udp, on: 30405)
-        listener.newConnectionHandler = { connection in
-            connection.start(queue: .global())
-            connection.receiveMessage { data, contentContext, isComplete, error in
-                if data == Data(REMOCON_HERE) {
-                    Task { @MainActor in
-                        subject.send(connection.endpoint)
-                    }
-                }
-            }
-        }
-        listener.start(queue: .global())
-        
-        let start = ContinuousClock.now
-        let timer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { [weak self] timer in
-            if let duration, (start + duration) < .now {
-                timer.invalidate()
-                Task {
-                    try? await Task.sleep(for: .milliseconds(100))
-                    subject.send(completion: .finished)
-                }
-            } else {
-                self?.send(to: .ipv4(.broadcast), data: Data(REMOCON_HELLO))
-            }
-        }
-        RunLoop.main.add(timer, forMode: .common)
-        
-        return subject.eraseToAnyPublisher()
+    public func emit(_ signal: RemoconSignal, to receiver: NWEndpoint.Host) {
+        emit(signal.data, to: receiver)
     }
 }
+
+
 
 nonisolated fileprivate extension RemoconSignal {
     var data: Data {

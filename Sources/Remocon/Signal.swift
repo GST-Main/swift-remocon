@@ -1,12 +1,29 @@
 import Foundation
 import os
 
+/// An object transmitted from an emitter to a receiver.
+///
+/// This type is conceptually similar to `Notification` in Foundation.
+///
+/// A ``RemoconEmitter`` sends this object as a UDP packet.
+///
+/// A ``RemoconReceiver`` receives these signals.
+/// You can retrieve values using the ``RemoconReceiver/publisher``.
 public struct RemoconSignal {
+    /// The name of a ``RemoconSignal`` object.
+    ///
+    /// Use this property to identify this signal.
     public let name: Name
+    /// Extra data in this signal.
     public let content: String?
         
     nonisolated public init(name: Name, content: String? = nil) {
         self.name = name
+        self.content = content
+    }
+    
+    nonisolated public init(name: String, content: String? = nil) {
+        self.name = Name(rawValue: name)
         self.content = content
     }
     
@@ -40,6 +57,10 @@ public struct RemoconSignal {
         }
     }
     
+    /// Represents the name of a ``RemoconSignal``.
+    ///
+    /// This type is conceptually similar to `Notification.Name` in Foundation,
+    /// providing a strongly-typed identifier for signals.
     public struct Name: RawRepresentable {
         public let rawValue: String
         
@@ -54,8 +75,7 @@ public struct RemoconSignal {
     }
 }
 
-nonisolated public extension RemoconSignal {
-    /// object is content (String?)
+nonisolated internal extension RemoconSignal {
     var notification: Notification {
         Notification(name: .init(name.rawValue), object: content)
     }
@@ -74,9 +94,9 @@ nonisolated internal let REMOCON_HERE: [UInt8] = [0x1B, 0x21, 0x21]
 
 // MARK: - Protocol Conformances
 
-extension RemoconSignal: Sendable, Hashable {}
+extension RemoconSignal: Sendable, Hashable, Codable {}
 
-extension RemoconSignal.Name: Sendable, Hashable {}
+extension RemoconSignal.Name: Sendable, Hashable, Codable {}
 
 extension RemoconSignal.Name: CustomStringConvertible {
     public var description: String {
